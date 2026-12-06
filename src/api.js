@@ -1,7 +1,13 @@
 import axios from 'axios'
 
+const configuredApiUrl = (import.meta.env.VITE_API_URL || 'https://careclinicbackend.onrender.com')
+  .replace(/\/+$/, '')
+const apiBaseUrl = configuredApiUrl.endsWith('/api')
+  ? configuredApiUrl
+  : `${configuredApiUrl}/api`
+
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || 'https://careclinicbackend.onrender.com/',
+  baseURL: apiBaseUrl,
 })
 
 api.interceptors.request.use((config) => {
